@@ -27,3 +27,10 @@ Every step is logged here, newest last. Format: # · date · step · what was do
 | 21 | 2026-12-21 | Build 3 — audit | Audit + duplicate scan + inbound-link count | Fixed 4 long metas; hydro page expanded to 1,580 words; reworded 3 repeated sentences; added 2 links so the cleanout page has 3 in-text inbound links; 0 issues | Push |
 | 22 | 2026-12-21 | Build 3 — plan update | PLAN.md: all service rows marked built; belly content noted under main drain cleaning | — | Push |
 | 23 | 2026-12-21 | Build 3 — push | Committed and pushed all files | Build 3 in repo | Build 4: location pages |
+| 24 | 2026-12-22 | Build 4 — local research | Web research for each area (community build years, history, wastewater provider, pipe materials); rejected a "Glendale sewer lateral program" result because it was Glendale, Missouri | Facts with sources for 7 pages | Demand |
+| 25 | 2026-12-22 | Build 4 — demand | Semrush `phrase_these` for 30 area keywords (240 units) | drain cleaning glendale az 260, plumber sun city az 320, plumber surprise az 590, orangeburg sewer pipe 390 | Plan |
+| 26 | 2026-12-22 | Build 4 — plan | Dropped separate North Peoria page (85385: $54.25 payout, no demand) and folded it into Fletcher Heights/Vistancia; PLAN.md locations table updated | 7 location pages | Build system |
+| 27 | 2026-12-22 | Build 4 — build system | LOCATIONS list, Locations nav, linked area pills, NEARBY cards, location Service schema, footer service area | `scripts/build.py` | Pages |
+| 28 | 2026-12-22 | Build 4 — pages | Locations hub + Old Town & South Peoria, Central & West Peoria, Westbrook Village & Ventana Lakes, Fletcher Heights/Vistancia/North Peoria, Glendale, Sun City & Sun City West, Surprise | 26 pages built, sitemap 25 URLs | Audit |
+| 29 | 2026-12-22 | Build 4 — audit | Audit, 5-word shingle uniqueness test, browser check 360/1280 | Fixed 3 long metas; max overlap 12%; mobile nav gap tightened; 0 issues | Push |
+| 30 | 2026-12-22 | Build 4 — push | Committed and pushed all files | Build 4 in repo | Build 5: blog + glossary |

@@ -25,17 +25,17 @@ Data: Semrush US database, Dec 21 2026 (keyword volume, KD). Payouts: Helpful-to
 - **Roots:** root cutting, jetting, chemical root control, tree species in the Valley, prevention
 - **Jetting / drain cleaning / backup / cleanout:** Build 3
 
-## 3. Locations (Build 4) — ranked by payout, demand and fit
-| Page | ZIPs | Why |
-|---|---|---|
-| Old Town & South Peoria | 85345 | Oldest housing; top payout $106.40 |
-| Westbrook Village & Ventana Lakes | 85381, 85382 | 1980s–90s 55+ communities; $82 |
-| Central & West Peoria | 85381, 85382 | 1980s–2000s tract homes; $82 |
-| Fletcher Heights, Vistancia & Lake Pleasant | 85383 | Newer homes, HOA rules; $82 |
-| North Peoria | 85385 | Lower payout $54.25, secondary |
-| Glendale (nearby city) | 85301–85305 | $106.40; drain cleaning glendale az 260 |
-| Sun City & Sun City West | 85351, 85373, 85375 | Older retirement communities; plumber sun city az 320 |
-| Surprise | 85374, 85379, 85387, 85388 | sewer line repair surprise az 30; $82 |
+## 3. Locations (Build 4 ✅)
+| Page | ZIPs | Payout | Key local angle |
+|---|---|---|---|
+| /locations/old-town-peoria/ | 85345 | $106.40 | Original townsite, oldest lines, alleys (Sec. 25-107) |
+| /locations/central-west-peoria/ | 85381, 85382 | $82 | 1980s–2000s homes, pools/patios over the line |
+| /locations/westbrook-village-ventana-lakes/ | 85382 | $82 | 55+ (1982–1993 / 1986–2002), HOA, attached homes |
+| /locations/fletcher-heights-vistancia/ | 85383 (+85385) | $82 / $54.25 | Newer PVC, construction defects, builder warranty |
+| /locations/glendale/ | 85301–85310 | $106.40 / $82 | Historic Catlin Court to Arrowhead; drain cleaning glendale az 260/mo |
+| /locations/sun-city/ | 85351, 85373, 85375 | $82 | Orangeburg + cast iron in early Sun City; EPCOR; Maricopa County permits; orangeburg sewer pipe 390/mo |
+| /locations/surprise/ | 85374, 85379, 85387, 85388 | $82 | Original townsite vs post-2000 growth; bellies |
+North Peoria (85385) folded into the Fletcher Heights/Vistancia page (lowest payout, no own demand).
 
 ## 4. Blog map (Build 5) — each post supports one money page
 | Post | Supports |

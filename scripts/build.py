@@ -38,6 +38,7 @@ SITE = {
 NAV = [
     ("/", "Home"),
     ("/services/", "Services"),
+    ("/locations/", "Locations"),
     ("/about/", "About"),
     ("/contact/", "Contact"),
 ]
@@ -53,8 +54,16 @@ SERVICES = [
     ("sewer-backup-repair", "Sewer backup repair", "Urgent help when wastewater comes up through tubs, showers or floor drains."),
     ("sewer-cleanout-installation", "Sewer cleanout installation", "Adding or fixing the capped access pipe that lets a provider reach the main line."),
 ]
-AREAS = ["Old Town Peoria (85345)", "Central Peoria (85381)", "Westbrook Village &amp; Ventana Lakes (85381, 85382)",
-         "West Peoria (85382)", "Fletcher Heights &amp; Vistancia (85383)", "Lake Pleasant area (85383)", "North Peoria (85385)"]
+# Location pages: (slug, label, short description). Linked when built.
+LOCATIONS = [
+    ("old-town-peoria", "Old Town &amp; South Peoria (85345)", "The city's oldest streets, with the oldest sewer lines and mature trees."),
+    ("central-west-peoria", "Central &amp; West Peoria (85381, 85382)", "1980s to 2000s subdivisions around 83rd Avenue, Bell Road and Loop 101."),
+    ("westbrook-village-ventana-lakes", "Westbrook Village &amp; Ventana Lakes (85382)", "55+ communities built from 1982 to 2002, with HOA rules to plan around."),
+    ("fletcher-heights-vistancia", "Fletcher Heights, Vistancia &amp; North Peoria (85383)", "Newer master-planned homes, from 1998 onward, near Lake Pleasant."),
+    ("glendale", "Glendale (nearby)", "Peoria's neighbor to the east, from historic central streets to Arrowhead."),
+    ("sun-city", "Sun City &amp; Sun City West (nearby)", "Del Webb retirement communities built from 1960, served by EPCOR wastewater."),
+    ("surprise", "Surprise (nearby)", "A fast-growing city west of Peoria, mostly built since 2000."),
+]
 BUILT = set()  # filled in main() with every built path
 FOOTER_LINKS = [
     ("/about/", "About"),
@@ -95,7 +104,9 @@ def expand(text):
     for k, v in tokens.items():
         text = text.replace("{{" + k + "}}", v)
     text = text.replace("{{SERVICE_CARDS}}", service_cards([s[0] for s in SERVICES]))
-    text = text.replace("{{AREA_PILLS}}", '<ul class="pill-list">' + "".join(f"<li>{a}</li>" for a in AREAS) + "</ul>")
+    text = text.replace("{{AREA_PILLS}}", area_pills())
+    text = text.replace("{{LOCATION_CARDS}}", location_cards([l[0] for l in LOCATIONS]))
+    text = re.sub(r"\{\{NEARBY:([a-z0-9,-]+)\}\}", lambda m: location_cards(m.group(1).split(",")), text)
     text = re.sub(r"\{\{RELATED:([a-z0-9,-]+)\}\}", lambda m: service_cards(m.group(1).split(",")), text)
     return text
 
@@ -104,10 +115,28 @@ def unlink_unbuilt(html):
     """Turn links to planned-but-unbuilt pages into plain text."""
     def fix(m):
         href = m.group(1)
-        if href.startswith("/services/") and href not in BUILT:
+        if href.startswith(("/services/", "/locations/")) and href not in BUILT:
             return m.group(2)
         return m.group(0)
     return re.sub(r'<a href="(/[^"#]*)">(.*?)</a>', fix, html)
+
+
+def area_pills():
+    items = []
+    for slug, label, _ in LOCATIONS:
+        href = f"/locations/{slug}/"
+        items.append(f'<li><a href="{href}">{label}</a></li>' if href in BUILT else f"<li>{label}</li>")
+    return '<ul class="pill-list">' + "".join(items) + "</ul>"
+
+
+def location_cards(slugs):
+    out = []
+    for slug in slugs:
+        s = next(x for x in LOCATIONS if x[0] == slug)
+        href = f"/locations/{slug}/"
+        title = f'<a href="{href}">{s[1]}</a>' if href in BUILT else s[1]
+        out.append(f'<div class="card"><h3>{title}</h3><p>{s[2]}</p></div>')
+    return '<div class="cards">' + "".join(out) + "</div>"
 
 
 def service_cards(slugs):
@@ -183,7 +212,7 @@ def footer():
     </div>
     <nav aria-label="Footer"><h2 class="foot-h">Company</h2><ul class="foot-links">{links}</ul></nav>
     <div><h2 class="foot-h">Service area</h2>
-      <p>Peoria, Arizona, including ZIP codes 85345, 85381, 85382, 85383 and 85385, in Maricopa County.</p>
+      <p>Peoria, Arizona (ZIP codes 85345, 85381, 85382, 85383 and 85385), plus nearby Glendale, Sun City, Sun City West and Surprise. See <a href="/locations/">all locations</a>.</p>
     </div>
   </div>
   <div class="wrap">{disclosure()}
@@ -256,6 +285,20 @@ def render(meta, body):
             "provider": {"@id": d + "/#business"},
             "areaServed": {"@type": "City", "name": "Peoria", "sameAs": "https://en.wikipedia.org/wiki/Peoria,_Arizona",
                            "containedInPlace": {"@type": "AdministrativeArea", "name": "Maricopa County"}},
+            "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": SITE["phone_tel"], "contactType": "customer service"}},
+        })
+    if meta.get("place"):
+        pl = meta["place"]
+        graph.append({
+            "@type": "Service",
+            "@id": url + "#service",
+            "name": f"Sewer line repair in {pl['name']}",
+            "serviceType": "Sewer line repair",
+            "description": meta["description"],
+            "url": url,
+            "provider": {"@id": d + "/#business"},
+            "areaServed": {k: v for k, v in {"@type": pl.get("type", "Place"), "name": pl["name"], "sameAs": pl.get("sameAs"),
+                           "containedInPlace": {"@type": "AdministrativeArea", "name": "Maricopa County"}}.items() if v},
             "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": SITE["phone_tel"], "contactType": "customer service"}},
         })
     if meta.get("sources"):

@@ -1,6 +1,6 @@
 # STATUS — Peoria Sewer Pros (sewerlinerepairpeoriaaz.us)
 
-**Last updated:** 2026-12-21 · **Current build:** Build 3 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
+**Last updated:** 2026-12-21 · **Current build:** Build 4 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
 
 ## Project at a glance
 
@@ -19,28 +19,25 @@
 | Form | Contact form → `/api/lead` (Pages Function) → Resend. Needs `RESEND_API_KEY`, `LEAD_TO_EMAIL` (optional `LEAD_FROM_EMAIL`) |
 | Criteria | "Local Service Site SEO Criteria & AI Prompt" and "Blog Post Criteria & SEO Writing Prompt" (Claude docs) |
 
-## Previous step — Build 2 (done)
-- Site plan (`PLAN.md`), Services hub, 4 service pages (replacement, trenchless, camera inspection, root removal)
+## Previous step — Build 3 (done)
+- Hydro jetting, main drain cleaning, sewer backup repair, sewer cleanout installation; all 8 service pages live
 
-## Current step — Build 3 (done)
-- SERP top 10 + competitor benchmarks for 4 keywords (Trident hydro jetting ~1,500 words; Grand Canyon drain cleaning ~1,300; Super Terry backup ~350; The Sewer Guy cleanout ~230)
-- 4 service pages, same blueprint as Build 2:
-  - Hydro jetting — 1,580 words (jetting vs snaking table, when not to jet, hard water/grease, questions to ask)
-  - Main drain cleaning — 1,446 words (main vs branch signs, causes, sewer belly / repeat clogs section)
-  - Sewer backup repair — 1,408 words (what to do right now, where the backup shows, safety/Category 3, prevention, City vs owner)
-  - Sewer cleanout installation — 1,333 words (types table, two-way cleanouts, placement for Peoria homes)
-- All 8 planned service pages are now live; home and hub cards plus in-text links resolved automatically; every service page has 3+ in-text inbound links
-- Audit: 0 issues; duplicate-sentence scan clean (reworded 3 repeated sentences)
+## Current step — Build 4 (done)
+- Research: local facts per area (Westbrook Village 1982–1993, Ventana Lakes 1986–2002, Fletcher Heights ~1998–2006, Vistancia opened 2004, Glendale incorporated 1910 / Catlin Court 1914, Sun City opened 1960 / Sun City West 1978–1997, EPCOR Sonoran Wastewater District, Orangeburg + cast iron in Sun City phase one, Surprise 30,848 → 143,148 people 2000–2020); Semrush demand for 30 area keywords (240 units)
+- Locations hub `/locations/` + "Locations" in nav; footer service area now lists nearby cities
+- 7 location pages (889–1,041 words each), each with quick answer, area history, local problems table linking to services, who is responsible (Peoria code / Glendale / EPCOR / Surprise), tips, 4 FAQs, sources, related services, nearby areas; Service schema with areaServed
+- Area pills on home and every service page now link to the location pages
+- Uniqueness: 5-word shingle overlap between any two location pages ≤ 12% (≥ 88% unique)
+- Audit 0 issues; responsive 360/1280 px, no console errors; tighter mobile nav spacing
+- North Peoria (85385) folded into the Fletcher Heights/Vistancia page
 
-## Next step — Build 4: location pages
-1. Research each area (ZIPs, landmarks, housing age/type, local sewer risks) and Semrush demand
-2. Locations hub `/locations/` + "Locations" in nav
-3. Peoria area pages: Old Town & South Peoria (85345); Westbrook Village & Ventana Lakes; Central & West Peoria (85381/85382); Fletcher Heights, Vistancia & Lake Pleasant (85383); North Peoria (85385)
-4. Nearby cities: Glendale, Sun City & Sun City West, Surprise
-5. Each 800–1,200 words, ≥60% unique (5-word shingle test), local problems table linking to service pages; replace the plain area lists with links
+## Next step — Build 5: blog hub + first posts, glossary
+1. Blog hub `/blog/` (Blog schema) + "Guides" in nav
+2. First 4 posts (Blog Post Criteria doc): Who is responsible for the sewer line in Peoria? · Orangeburg pipe in West Valley homes (390/mo) · Trenchless vs. traditional sewer repair · Should you scope the sewer before buying a Peoria home?
+3. Glossary `/glossary/` with 50+ sewer terms (DefinedTermSet)
+4. Link posts ↔ service and location pages
 
 ## Later
-- Location pages (Old Town Peoria, Westbrook Village/Ventana Lakes, Fletcher Heights/Vistancia, north Peoria; nearby Glendale, Surprise, Sun City)
 - Blog hub + supporting posts; glossary (50+ terms)
 - Launch: register domain, connect Cloudflare Pages, real phone, Resend variables, GSC/Bing/GA4
 
