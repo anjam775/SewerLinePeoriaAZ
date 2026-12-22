@@ -1,6 +1,6 @@
 # STATUS — Peoria Sewer Pros (sewerlinerepairpeoriaaz.us)
 
-**Last updated:** 2026-12-21 · **Current build:** Build 2 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
+**Last updated:** 2026-12-21 · **Current build:** Build 3 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
 
 ## Project at a glance
 
@@ -19,26 +19,25 @@
 | Form | Contact form → `/api/lead` (Pages Function) → Resend. Needs `RESEND_API_KEY`, `LEAD_TO_EMAIL` (optional `LEAD_FROM_EMAIL`) |
 | Criteria | "Local Service Site SEO Criteria & AI Prompt" and "Blog Post Criteria & SEO Writing Prompt" (Claude docs) |
 
-## Previous step — Build 1 (done)
-- Home, trust & legal pages, build system, technical files; audit 0 issues
+## Previous step — Build 2 (done)
+- Site plan (`PLAN.md`), Services hub, 4 service pages (replacement, trenchless, camera inspection, root removal)
 
-## Current step — Build 2 (done)
-- Research: Semrush keyword map for all services and nearby cities; SERP top 10 for 4 service keywords; competitor benchmarks (300–2,000 words). Plan saved in `PLAN.md`
-- Services hub `/services/` (CollectionPage) + "Services" in main nav
-- 4 service pages, each with quick answer, includes checklist, signs table, step process, method/material tables, cost factors (no prices), DIY vs pro, Arizona/Peoria rules, local note, FAQ (6–7), sources + last reviewed, related services, areas list, Service + FAQPage schema:
-  - Sewer line replacement — 1,612 words (best competitor ~550)
-  - Trenchless sewer repair — 2,129 words (best competitor ~2,000)
-  - Sewer camera inspection — 1,478 words (best competitor ~500)
-  - Sewer root removal — 1,490 words (best competitor ~1,000)
-- Build system: home/hub service cards link automatically once a page exists; in-text links to unbuilt pages stay plain text until built
-- Audit: 0 issues; no duplicate body sentences across pages (only card blurbs and the review note repeat); responsive 360 / 1280 px, no console errors
+## Current step — Build 3 (done)
+- SERP top 10 + competitor benchmarks for 4 keywords (Trident hydro jetting ~1,500 words; Grand Canyon drain cleaning ~1,300; Super Terry backup ~350; The Sewer Guy cleanout ~230)
+- 4 service pages, same blueprint as Build 2:
+  - Hydro jetting — 1,580 words (jetting vs snaking table, when not to jet, hard water/grease, questions to ask)
+  - Main drain cleaning — 1,446 words (main vs branch signs, causes, sewer belly / repeat clogs section)
+  - Sewer backup repair — 1,408 words (what to do right now, where the backup shows, safety/Category 3, prevention, City vs owner)
+  - Sewer cleanout installation — 1,333 words (types table, two-way cleanouts, placement for Peoria homes)
+- All 8 planned service pages are now live; home and hub cards plus in-text links resolved automatically; every service page has 3+ in-text inbound links
+- Audit: 0 issues; duplicate-sentence scan clean (reworded 3 repeated sentences)
 
-## Next step — Build 3: remaining service pages
-1. Hydro jetting (hydro jetting peoria az, 50/mo)
-2. Main drain cleaning (drain cleaning peoria az, 110/mo)
-3. Sewer backup repair (sewer backup in house, 140/mo nationally)
-4. Sewer cleanout installation (320/mo nationally) incl. sewer belly content
-Each benchmarked against its Semrush top 10; then link checks across all 8 services
+## Next step — Build 4: location pages
+1. Research each area (ZIPs, landmarks, housing age/type, local sewer risks) and Semrush demand
+2. Locations hub `/locations/` + "Locations" in nav
+3. Peoria area pages: Old Town & South Peoria (85345); Westbrook Village & Ventana Lakes; Central & West Peoria (85381/85382); Fletcher Heights, Vistancia & Lake Pleasant (85383); North Peoria (85385)
+4. Nearby cities: Glendale, Sun City & Sun City West, Surprise
+5. Each 800–1,200 words, ≥60% unique (5-word shingle test), local problems table linking to service pages; replace the plain area lists with links
 
 ## Later
 - Location pages (Old Town Peoria, Westbrook Village/Ventana Lakes, Fletcher Heights/Vistancia, north Peoria; nearby Glendale, Surprise, Sun City)

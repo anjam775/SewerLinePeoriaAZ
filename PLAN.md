@@ -7,15 +7,15 @@ Data: Semrush US database, Dec 21 2026 (keyword volume, KD). Payouts: Helpful-to
 | URL | Primary keyword (vol / KD) | Secondary keywords | Build |
 |---|---|---|---|
 | / | sewer line repair peoria az (480 / 3) | sewer pipe repair peoria az (70), peoria sewer line repair (30), peoria sewer repair (20), sewer line repair peoria (20) | 1 ✅ |
-| /services/ | sewer services peoria az | sewer line companies peoria, sewer and drain peoria | 2 |
-| /services/sewer-line-replacement/ | sewer line replacement peoria az (50 / 4) | sewer pipe replacement peoria az (70), peoria sewer replacement (20), sewer line replacement cost (3,600 nat.) | 2 |
-| /services/trenchless-sewer-repair/ | trenchless sewer repair peoria az (50 / 15) | trenchless sewer line replacement peoria az (50), pipe lining (4,400 nat.), pipe bursting (2,900 nat.) | 2 |
-| /services/sewer-camera-inspection/ | sewer camera inspection peoria az (50 / 1) | sewer line inspection peoria az (50), sewer camera inspection peoria (20), sewer scope inspection (2,900 nat.) | 2 |
-| /services/sewer-root-removal/ | sewer root removal peoria az | tree roots in sewer line (1,300 nat. / KD 13), sewer root removal (30) | 2 |
-| /services/hydro-jetting/ | hydro jetting peoria az (50 / 6) | sewer jetting, hydro jetting (90,500 nat.) | 3 |
-| /services/main-drain-cleaning/ | drain cleaning peoria az (110 / 14) | sewer cleaning peoria az (20), sewer cleaning peoria (20), main sewer line clog (1,900 nat.) | 3 |
-| /services/sewer-backup-repair/ | sewer backup peoria az | sewer backup in house (140 / 3), sewer backup (2,400 nat.) | 3 |
-| /services/sewer-cleanout-installation/ | sewer cleanout installation peoria az | sewer cleanout installation (320 / 19), sewer line belly (170 / 10) | 3 |
+| /services/ | sewer services peoria az | sewer line companies peoria, sewer and drain peoria | 2 ✅ |
+| /services/sewer-line-replacement/ | sewer line replacement peoria az (50 / 4) | sewer pipe replacement peoria az (70), peoria sewer replacement (20), sewer line replacement cost (3,600 nat.) | 2 ✅ |
+| /services/trenchless-sewer-repair/ | trenchless sewer repair peoria az (50 / 15) | trenchless sewer line replacement peoria az (50), pipe lining (4,400 nat.), pipe bursting (2,900 nat.) | 2 ✅ |
+| /services/sewer-camera-inspection/ | sewer camera inspection peoria az (50 / 1) | sewer line inspection peoria az (50), sewer camera inspection peoria (20), sewer scope inspection (2,900 nat.) | 2 ✅ |
+| /services/sewer-root-removal/ | sewer root removal peoria az | tree roots in sewer line (1,300 nat. / KD 13), sewer root removal (30) | 2 ✅ |
+| /services/hydro-jetting/ | hydro jetting peoria az (50 / 6) | sewer jetting, hydro jetting (90,500 nat.) | 3 ✅ |
+| /services/main-drain-cleaning/ | drain cleaning peoria az (110 / 14) | sewer cleaning peoria az (20), sewer cleaning peoria (20), main sewer line clog (1,900 nat.), sewer line belly (170 / 10) | 3 ✅ |
+| /services/sewer-backup-repair/ | sewer backup peoria az | sewer backup in house (140 / 3), sewer backup (2,400 nat.) | 3 ✅ |
+| /services/sewer-cleanout-installation/ | sewer cleanout installation peoria az | sewer cleanout installation (320 / 19), two-way cleanout | 3 ✅ |
 
 ## 2. Clusters (one cluster = one page; no overlap)
 - **Repair (home):** spot and section repair, belly and crack repair, who is responsible, cost factors overview
@@ -61,3 +61,5 @@ SERPs also carry Yelp, Angi, Facebook group posts and directories → thin compe
 
 ## 6. Word-count targets (≥ strongest competitor)
 Replacement 1,300–1,600 · Trenchless 2,000–2,300 (override: competitor at ~2,000) · Camera 1,200–1,500 · Roots 1,200–1,500
+
+Note (Build 3): sewer line belly content moved from the cleanout page to main drain cleaning, where repeat clogs are discussed.

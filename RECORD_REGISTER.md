@@ -22,3 +22,8 @@ Every step is logged here, newest last. Format: # · date · step · what was do
 | 16 | 2026-12-21 | Build 2 — pages | Services hub + sewer line replacement, trenchless sewer repair, sewer camera inspection, sewer root removal | 14 pages built, sitemap 13 URLs | Audit |
 | 17 | 2026-12-21 | Build 2 — audit | Automated audit, duplicate-sentence scan, browser check 360/1280 | Fixed 4 long metas, 1 banned phrase, 1 duplicate sentence; trenchless page expanded to 2,129 words; final 0 issues | Push |
 | 18 | 2026-12-21 | Build 2 — push | Committed and pushed all files | Build 2 in repo | Build 3: hydro jetting, main drain cleaning, sewer backup, cleanout |
+| 19 | 2026-12-21 | Build 3 — SERPs & benchmarks | `phrase_organic` top 10 for hydro jetting peoria az, drain cleaning peoria az, sewer backup in house, sewer cleanout installation (400 units); fetched 4 competitor pages | Benchmarks ~1,500 / ~1,300 / ~350 / ~230 words | Pages |
+| 20 | 2026-12-21 | Build 3 — pages | Hydro jetting, main drain cleaning, sewer backup repair, sewer cleanout installation | 18 pages built, sitemap 17 URLs | Audit |
+| 21 | 2026-12-21 | Build 3 — audit | Audit + duplicate scan + inbound-link count | Fixed 4 long metas; hydro page expanded to 1,580 words; reworded 3 repeated sentences; added 2 links so the cleanout page has 3 in-text inbound links; 0 issues | Push |
+| 22 | 2026-12-21 | Build 3 — plan update | PLAN.md: all service rows marked built; belly content noted under main drain cleaning | — | Push |
+| 23 | 2026-12-21 | Build 3 — push | Committed and pushed all files | Build 3 in repo | Build 4: location pages |
