@@ -37,9 +37,25 @@ SITE = {
 # those pages exist (Build 2 onward), so no link ever points at a missing page.
 NAV = [
     ("/", "Home"),
+    ("/services/", "Services"),
     ("/about/", "About"),
     ("/contact/", "Contact"),
 ]
+
+# All planned services. A card links only when its page has been built.
+SERVICES = [
+    ("sewer-line-replacement", "Sewer line replacement", "Replacing a failing line from the house to the city connection, usually with PVC pipe."),
+    ("trenchless-sewer-repair", "Trenchless sewer repair", "Pipe lining or pipe bursting through small access pits instead of a full trench."),
+    ("sewer-camera-inspection", "Sewer camera inspection", "A video scope run through the line to find roots, sags, cracks and the exact depth."),
+    ("sewer-root-removal", "Sewer root removal", "Cutting out roots that entered the line through joints and cracks, then checking the damage."),
+    ("hydro-jetting", "Hydro jetting", "High-pressure water that scours grease, scale and root debris from the pipe walls."),
+    ("main-drain-cleaning", "Main drain cleaning", "Clearing a main line clog with a sewer machine through the cleanout."),
+    ("sewer-backup-repair", "Sewer backup repair", "Urgent help when wastewater comes up through tubs, showers or floor drains."),
+    ("sewer-cleanout-installation", "Sewer cleanout installation", "Adding or fixing the capped access pipe that lets a provider reach the main line."),
+]
+AREAS = ["Old Town Peoria (85345)", "Central Peoria (85381)", "Westbrook Village &amp; Ventana Lakes (85381, 85382)",
+         "West Peoria (85382)", "Fletcher Heights &amp; Vistancia (85383)", "Lake Pleasant area (85383)", "North Peoria (85385)"]
+BUILT = set()  # filled in main() with every built path
 FOOTER_LINKS = [
     ("/about/", "About"),
     ("/contact/", "Contact"),
@@ -78,7 +94,30 @@ def expand(text):
     }
     for k, v in tokens.items():
         text = text.replace("{{" + k + "}}", v)
+    text = text.replace("{{SERVICE_CARDS}}", service_cards([s[0] for s in SERVICES]))
+    text = text.replace("{{AREA_PILLS}}", '<ul class="pill-list">' + "".join(f"<li>{a}</li>" for a in AREAS) + "</ul>")
+    text = re.sub(r"\{\{RELATED:([a-z0-9,-]+)\}\}", lambda m: service_cards(m.group(1).split(",")), text)
     return text
+
+
+def unlink_unbuilt(html):
+    """Turn links to planned-but-unbuilt pages into plain text."""
+    def fix(m):
+        href = m.group(1)
+        if href.startswith("/services/") and href not in BUILT:
+            return m.group(2)
+        return m.group(0)
+    return re.sub(r'<a href="(/[^"#]*)">(.*?)</a>', fix, html)
+
+
+def service_cards(slugs):
+    out = []
+    for slug in slugs:
+        s = next(x for x in SERVICES if x[0] == slug)
+        href = f"/services/{slug}/"
+        title = f'<a href="{href}">{s[1]}</a>' if href in BUILT else s[1]
+        out.append(f'<div class="card"><h3>{title}</h3><p>{s[2]}</p></div>')
+    return '<div class="cards">' + "".join(out) + "</div>"
 
 
 def disclosure():
@@ -205,6 +244,25 @@ def render(meta, body):
     if bc:
         graph.append(bc)
     graph += meta.get("extraSchema", [])
+    if meta.get("service"):
+        sv = meta["service"]
+        graph.append({
+            "@type": "Service",
+            "@id": url + "#service",
+            "name": sv["name"],
+            "serviceType": sv.get("serviceType", sv["name"]),
+            "description": meta["description"],
+            "url": url,
+            "provider": {"@id": d + "/#business"},
+            "areaServed": {"@type": "City", "name": "Peoria", "sameAs": "https://en.wikipedia.org/wiki/Peoria,_Arizona",
+                           "containedInPlace": {"@type": "AdministrativeArea", "name": "Maricopa County"}},
+            "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": SITE["phone_tel"], "contactType": "customer service"}},
+        })
+    if meta.get("sources"):
+        webpage["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in meta["sources"]]
+        src = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in meta["sources"])
+        body = body.replace("{{SOURCES}}", f'''<h2>Sources</h2><ul class="sources">{src}</ul>
+<p class="note">Last reviewed {SITE["updated_human"]}. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>''')
     if meta.get("faq"):
         graph.append({
             "@type": "FAQPage",
@@ -258,7 +316,7 @@ def render(meta, body):
 {header(path)}
 {breadcrumb_html(crumbs)}
 <main id="main">
-{expand(body)}
+{unlink_unbuilt(expand(body))}
 </main>
 {footer()}
 <script src="/assets/js/site.js" defer></script>
@@ -286,8 +344,9 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(STATIC, OUT)
     built = []
-    for frag in sorted(CONTENT.glob("*.html")):
-        meta, body = parse(frag)
+    frags = [(f, *parse(f)) for f in sorted(CONTENT.glob("*.html"))]
+    BUILT.update(m["path"] for _, m, _ in frags)
+    for frag, meta, body in frags:
         meta["description"] = expand(meta["description"])
         meta["title"] = expand(meta["title"])
         # Allow {{TEL}} etc. inside schema blocks.

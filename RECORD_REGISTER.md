@@ -15,3 +15,10 @@ Every step is logged here, newest last. Format: # · date · step · what was do
 | 9 | 2026-12-21 | Build 1 — technical | JSON-LD, sitemap, robots, `_headers`, manifest, favicons, OG image, `/api/lead` Resend function | All in `static/`, `functions/` | Audit |
 | 10 | 2026-12-21 | Build 1 — audit | Automated audit + browser check at 360 and 1280 px | 0 issues; fixed 8 found in the first pass (banned words, meta length, mobile header padding) | Push |
 | 11 | 2026-12-21 | Build 1 — push | Committed and pushed all files to GitHub | Build 1 live in repo | Build 2: plan tables + service pages |
+| 12 | 2026-12-21 | Build 2 — keyword research | Semrush `phrase_fullsearch` "sewer peoria" + `phrase_these` for 36 service/location keywords (1,150 units) | Found sewer pipe repair/replacement peoria az (70 each), sewer line inspection peoria az (50), trenchless sewer line replacement peoria az (50) | SERPs |
+| 13 | 2026-12-21 | Build 2 — SERPs & benchmarks | `phrase_organic` top 10 for 4 keywords (400 units); fetched competitor pages | Polar Bear ~550, Robins ~2,000, Action ~450, Mr. Rooter ~1,000 words | Plan |
+| 14 | 2026-12-21 | Build 2 — plan | `PLAN.md`: sitemap + keyword map, clusters, locations, blog map, competitor gaps, word targets; summary sent to owner | Plan in repo | Pages |
+| 15 | 2026-12-21 | Build 2 — build system | Added Services nav, SERVICES list, auto-linking cards, unbuilt-link unwrapping, Service schema, sources block | `scripts/build.py` | Pages |
+| 16 | 2026-12-21 | Build 2 — pages | Services hub + sewer line replacement, trenchless sewer repair, sewer camera inspection, sewer root removal | 14 pages built, sitemap 13 URLs | Audit |
+| 17 | 2026-12-21 | Build 2 — audit | Automated audit, duplicate-sentence scan, browser check 360/1280 | Fixed 4 long metas, 1 banned phrase, 1 duplicate sentence; trenchless page expanded to 2,129 words; final 0 issues | Push |
+| 18 | 2026-12-21 | Build 2 — push | Committed and pushed all files | Build 2 in repo | Build 3: hydro jetting, main drain cleaning, sewer backup, cleanout |
