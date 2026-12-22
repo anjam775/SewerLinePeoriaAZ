@@ -43,7 +43,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
 .chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:15px}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:12px 0 0;margin:0;font-size:14px;color:var(--muted)}
 .crumbs li+li:before{content:"/";margin-right:6px}
-@media(max-width:960px){.head-call{display:none}.head-row{flex-wrap:wrap;padding:10px 20px;min-height:0}.nav{gap:12px;font-size:15px;flex-wrap:wrap}}</style>
+@media(max-width:960px){.head-call{display:none}.head-row{flex-wrap:wrap;padding:10px 20px;min-height:0}nav[aria-label=Main]{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav{gap:16px;font-size:15px;flex-wrap:nowrap;white-space:nowrap;padding-bottom:4px}}</style>
 <link rel="preload" href="/assets/css/site.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/site.css"></noscript>
 <script type="application/ld+json">
@@ -227,7 +227,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
 <header class="site-header">
   <div class="wrap head-row">
     <a class="logo" href="/" aria-label="Peoria Sewer Pros home"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#0f3d3e"/><path d="M8 15h14a6 6 0 0 1 6 6v11" fill="none" stroke="#f2a25c" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="32" r="3" fill="#ffffff"/></svg><span>Peoria <b>Sewer</b> Pros</span></a>
-    <nav aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/locations/">Locations</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/locations/">Locations</a></li><li><a href="/blog/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <a class="btn btn-call head-call" href="tel:+18005550199"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call (800) 555-0199</span></a>
   </div>
 </header>
@@ -271,7 +271,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
     <div class="cta-box"><p>Sewer problems in central or west Peoria? Call to reach a local provider.</p><a class="btn btn-light" href="tel:+18005550199"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call (800) 555-0199</span></a></div>
 
     <h2>Who is responsible for the sewer line?</h2>
-    <p>Under Peoria City Code Sec. 25-107, the owner is responsible for the building sewer from the home to the public sewer line. City of Peoria Water Services maintains the public main. If several homes on your street back up at the same time, report it to the City, because the main may be blocked.</p>
+    <p>The pipe from your house to the City connection is yours to maintain, per Peoria City Code Sec. 25-107. The public main belongs to City of Peoria Water Services. If several homes on your street back up at the same time, report it to the City, because the main may be blocked.</p>
 
     <h2>Tips for central and west Peoria homeowners</h2>
     <ul class="checks">
@@ -284,8 +284,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
     <h2>Central and west Peoria sewer questions</h2>
     <div class="faq"><details><summary>What kind of sewer pipe do 1980s and 1990s Peoria homes have?</summary><p>Many homes from that era used ABS or PVC plastic for the building sewer, sometimes with cast iron under the slab. Plastic does not corrode, but joints can separate, sections can sag if they were poorly bedded, and roots can enter through a weak joint.</p></details><details><summary>Why do older central Peoria homes get the same clog every year?</summary><p>A repeat clog in the same place usually points to a belly, a root entry point or an offset joint. Clearing only treats the symptom. A camera inspection shows which one it is and how far from the cleanout.</p></details><details><summary>Is my sewer line under the pool or patio?</summary><p>It can be. Many backyards in central and west Peoria were remodeled with pools, pavers and patios long after the home was built. A camera with a locator can trace the route and depth before any work is planned.</p></details><details><summary>Do I need HOA approval for sewer work in central or west Peoria?</summary><p>If your neighborhood has an HOA, check its rules before work in common areas or on front-yard landscaping. Work entirely on your own lot usually only needs the City permit, but restoration rules may still apply.</p></details></div>
 
-    <h2>Sources</h2><ul class="sources"><li><a href="https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-45712" rel="noopener">Peoria City Code Sec. 25-107: Property owner responsible for building sewers</a></li><li><a href="https://www.peoriaaz.gov/government/departments/water-services/water-faq" rel="noopener">City of Peoria Water Services: Water FAQ (sewer backups)</a></li><li><a href="https://en.wikipedia.org/wiki/Peoria,_Arizona" rel="noopener">Peoria, Arizona (Wikipedia)</a></li><li><a href="https://roc.az.gov/" rel="noopener">Arizona Registrar of Contractors: Contractor search</a></li></ul>
-<p class="note">Last reviewed December 21, 2026. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>
+    <h2>Sources</h2><ul class="sources"><li><a href="https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-45712" rel="noopener">Peoria City Code Sec. 25-107: Property owner responsible for building sewers</a></li><li><a href="https://www.peoriaaz.gov/government/departments/water-services/water-faq" rel="noopener">City of Peoria Water Services: Water FAQ (sewer backups)</a></li><li><a href="https://en.wikipedia.org/wiki/Peoria,_Arizona" rel="noopener">Peoria, Arizona (Wikipedia)</a></li><li><a href="https://roc.az.gov/" rel="noopener">Arizona Registrar of Contractors: Contractor search</a></li></ul><p class="note">Last reviewed December 21, 2026. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>
   </div>
 </section>
 
@@ -313,7 +312,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
       <p>A referral service connecting Peoria, Arizona homeowners with independent local sewer line and drain providers.</p>
       <p><a class="foot-phone" href="tel:+18005550199">(800) 555-0199</a></p>
     </div>
-    <nav aria-label="Footer"><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></nav>
+    <nav aria-label="Footer"><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/blog/">Sewer guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></nav>
     <div><h2 class="foot-h">Service area</h2>
       <p>Peoria, Arizona (ZIP codes 85345, 85381, 85382, 85383 and 85385), plus nearby Glendale, Sun City, Sun City West and Surprise. See <a href="/locations/">all locations</a>.</p>
     </div>

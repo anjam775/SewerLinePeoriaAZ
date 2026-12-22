@@ -39,6 +39,7 @@ NAV = [
     ("/", "Home"),
     ("/services/", "Services"),
     ("/locations/", "Locations"),
+    ("/blog/", "Guides"),
     ("/about/", "About"),
     ("/contact/", "Contact"),
 ]
@@ -65,7 +66,81 @@ LOCATIONS = [
     ("surprise", "Surprise (nearby)", "A fast-growing city west of Peoria, mostly built since 2000."),
 ]
 BUILT = set()  # filled in main() with every built path
+POSTS = []     # list of post meta dicts, filled in main()
+GLOSSARY = json.loads((ROOT / "scripts" / "glossary.json").read_text()) if (ROOT / "scripts" / "glossary.json").exists() else []
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def post_cards(paths):
+    out = []
+    for pth in paths:
+        m = next((x for x in POSTS if x["path"] == pth), None)
+        if not m:
+            continue
+        out.append(f'<div class="card post-card"><img src="{m["path"]}cover.webp" alt="{m["post"]["alt"]}" width="1200" height="630" loading="lazy">'
+                   f'<p class="post-cat">{m["post"]["category"]}</p><h3><a href="{m["path"]}">{m["h1"]}</a></h3><p>{m["post"]["card"]}</p></div>')
+    return '<div class="cards">' + "".join(out) + "</div>" if out else ""
+
+
+def guides_for(path):
+    """Posts that support this money page, listed first, max 3."""
+    own = [m["path"] for m in POSTS if m["post"].get("supports") == path]
+    extra = [m["path"] for m in POSTS if path in m["post"].get("alsoSupports", []) and m["path"] not in own]
+    return (own + extra)[:3]
+
+
+def page_label(href):
+    for slug, name, _ in SERVICES:
+        if href == f"/services/{slug}/":
+            return name
+    for slug, name, _ in LOCATIONS:
+        if href == f"/locations/{slug}/":
+            return re.sub(r"\s*\(.*?\)", "", name)
+    for m in POSTS:
+        if m["path"] == href:
+            return m["h1"]
+    return {"/about/": "About Peoria Sewer Pros", "/": "Sewer line repair in Peoria"}.get(href, href)
+
+
+def glossary_link(html, limit=4):
+    """Link the first mention of up to `limit` glossary terms inside <p> text (not in links or headings)."""
+    if not GLOSSARY:
+        return html
+    terms = sorted(GLOSSARY, key=lambda g: -len(g["term"]))
+    done = len(re.findall(r'href="/glossary/#', html))
+    used = set()
+    parts = re.split(r"(<[^>]+>)", html)
+    in_p = in_a = 0
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = part.lower()
+            if tag.startswith("<p"): in_p += 1
+            elif tag.startswith("</p"): in_p -= 1
+            elif tag.startswith("<a "): in_a += 1
+            elif tag.startswith("</a"): in_a -= 1
+            continue
+        if not in_p or in_a or done >= limit:
+            continue
+        for g in terms:
+            if done >= limit:
+                break
+            if g["term"] in used:
+                continue
+            m = re.search(r"\b(" + re.escape(g["term"]) + r")\b", part, re.I)
+            if m:
+                a = f'<a href="/glossary/#{slugify(g["term"])}">{m.group(1)}</a>'
+                part = part[:m.start()] + a + part[m.end():]
+                used.add(g["term"]); done += 1
+                # stop scanning this text chunk to avoid linking inside the new anchor
+                break
+        parts[i] = part
+    return "".join(parts)
 FOOTER_LINKS = [
+    ("/blog/", "Sewer guides"),
+    ("/glossary/", "Glossary"),
     ("/about/", "About"),
     ("/contact/", "Contact"),
     ("/disclaimer/", "Disclaimer"),
@@ -106,6 +181,8 @@ def expand(text):
     text = text.replace("{{SERVICE_CARDS}}", service_cards([s[0] for s in SERVICES]))
     text = text.replace("{{AREA_PILLS}}", area_pills())
     text = text.replace("{{LOCATION_CARDS}}", location_cards([l[0] for l in LOCATIONS]))
+    text = re.sub(r"\{\{POSTS:([a-z0-9,/-]+)\}\}", lambda m: post_cards(m.group(1).split(",")), text)
+    text = text.replace("{{ALL_POSTS}}", post_cards([m["path"] for m in POSTS]))
     text = re.sub(r"\{\{NEARBY:([a-z0-9,-]+)\}\}", lambda m: location_cards(m.group(1).split(",")), text)
     text = re.sub(r"\{\{RELATED:([a-z0-9,-]+)\}\}", lambda m: service_cards(m.group(1).split(",")), text)
     return text
@@ -115,7 +192,7 @@ def unlink_unbuilt(html):
     """Turn links to planned-but-unbuilt pages into plain text."""
     def fix(m):
         href = m.group(1)
-        if href.startswith(("/services/", "/locations/")) and href not in BUILT:
+        if href.startswith(("/services/", "/locations/", "/blog/")) and href not in BUILT:
             return m.group(2)
         return m.group(0)
     return re.sub(r'<a href="(/[^"#]*)">(.*?)</a>', fix, html)
@@ -273,6 +350,25 @@ def render(meta, body):
     if bc:
         graph.append(bc)
     graph += meta.get("extraSchema", [])
+    if meta.get("glossary"):
+        graph.append({
+            "@type": "DefinedTermSet",
+            "@id": url + "#terms",
+            "name": "Sewer line glossary",
+            "hasDefinedTerm": [{"@type": "DefinedTerm", "@id": url + "#" + slugify(g["term"]), "name": g["term"], "description": g["def"],
+                                "inDefinedTermSet": {"@id": url + "#terms"}} for g in GLOSSARY],
+        })
+        letters = sorted({g["term"][0].upper() for g in GLOSSARY})
+        nav = '<ul class="letters" aria-label="Jump to letter">' + "".join(f'<li><a href="#letter-{l}">{l}</a></li>' for l in letters) + "</ul>"
+        blocks = []
+        for l in letters:
+            items = "".join(f'<dt id="{slugify(g["term"])}">{g["term"]}</dt><dd>{g["def"]} See: <a href="{g["link"]}">{page_label(g["link"])}</a>.</dd>'
+                            for g in sorted(GLOSSARY, key=lambda g: g["term"].lower()) if g["term"][0].upper() == l)
+            blocks.append(f'<h2 id="letter-{l}">{l}</h2><dl class="glossary">{items}</dl>')
+        body = body.replace("{{GLOSSARY}}", nav + "".join(blocks))
+    if "{{GUIDES}}" in body:
+        g = guides_for(path)
+        body = body.replace("{{GUIDES}}", (f'<h2>Helpful guides</h2>{post_cards(g)}<div style="height:34px"></div>' if g else ""))
     if meta.get("service"):
         sv = meta["service"]
         graph.append({
@@ -304,8 +400,40 @@ def render(meta, body):
     if meta.get("sources"):
         webpage["citation"] = [{"@type": "CreativeWork", "name": n, "url": u} for n, u in meta["sources"]]
         src = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n, u in meta["sources"])
-        body = body.replace("{{SOURCES}}", f'''<h2>Sources</h2><ul class="sources">{src}</ul>
-<p class="note">Last reviewed {SITE["updated_human"]}. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>''')
+        note = "" if meta.get("post") else f'<p class="note">Last reviewed {SITE["updated_human"]}. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>'
+        body = body.replace("{{SOURCES}}", f'<h2>Sources</h2><ul class="sources">{src}</ul>{note}')
+    if meta.get("post"):
+        pm = meta["post"]
+        words = len(re.sub(r"<[^>]+>", " ", expand(body)).split())
+        img = d + path + "cover.jpg"
+        graph.append({
+            "@type": "BlogPosting",
+            "@id": url + "#article",
+            "headline": meta["h1"],
+            "description": meta["description"],
+            "image": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630},
+            "datePublished": pm["published"],
+            "dateModified": pm.get("updated", pm["published"]),
+            "author": {"@type": "Organization", "name": SITE["brand"] + " Editorial", "url": d + "/editorial-policy/"},
+            "publisher": {"@id": d + "/#organization"},
+            "mainEntityOfPage": {"@id": url + "#webpage"},
+            "inLanguage": "en-US",
+            "wordCount": words,
+            "articleSection": pm["category"],
+            "citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in meta.get("sources", [])],
+        })
+        mins = max(1, round(words / 200))
+        pub_h = datetime.date.fromisoformat(pm["published"]).strftime("%B %-d, %Y")
+        upd_h = datetime.date.fromisoformat(pm.get("updated", pm["published"])).strftime("%B %-d, %Y")
+        head = (f'<section class="post-head"><div class="wrap narrow"><p class="post-cat">{pm["category"]}</p><h1>{meta["h1"]}</h1>'
+                f'<p class="byline">By {SITE["brand"]} Editorial · Published {pub_h} · Updated {upd_h} · {mins} min read</p>'
+                f'<picture><source srcset="{path}cover.webp" type="image/webp"><img class="post-img" src="{path}cover.jpg" alt="{pm["alt"]}" width="1200" height="630" fetchpriority="high"></picture></div></section>')
+        author = (f'<div class="author-box"><p><strong>About this article.</strong> Written by {SITE["brand"]} Editorial and checked against the sources listed above. '
+                  f'Last updated {upd_h}. General information, not legal, insurance or professional plumbing advice. '
+                  f'See the <a href="/editorial-policy/">editorial policy</a> and <a href="/disclaimer/">disclaimer</a>.</p></div>')
+        body = head + body.replace("{{AUTHOR}}", author)
+        body = body.replace("{{RELATED_POSTS}}", post_cards(pm.get("related", [])))
+        body = glossary_link(body)
     if meta.get("faq"):
         graph.append({
             "@type": "FAQPage",
@@ -322,7 +450,7 @@ def render(meta, body):
 
     robots = meta.get("robots", "index,follow")
     canonical = "" if robots.startswith("noindex") else f'<link rel="canonical" href="{url}">'
-    og_image = d + "/assets/img/og-default.png"
+    og_image = d + (path + "cover.jpg" if meta.get("post") else "/assets/img/og-default.png")
     html = f'''<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -332,7 +460,7 @@ def render(meta, body):
 <meta name="description" content="{meta["description"]}">
 <meta name="robots" content="{robots}">
 {canonical}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if meta.get("post") else "website"}">{f'<meta property="article:published_time" content="{meta["post"]["published"]}">' if meta.get("post") else ""}
 <meta property="og:site_name" content="{SITE["brand"]}">
 <meta property="og:title" content="{meta["title"]}">
 <meta property="og:description" content="{meta["description"]}">
@@ -381,6 +509,32 @@ def parse(fragment_path):
     return meta, m.group(2)
 
 
+def make_cover(m):
+    """1200x630 branded cover with H1 and category: cover.jpg + cover.webp in the post folder."""
+    import subprocess, textwrap, html as _h
+    from PIL import Image
+    out = OUT / m["path"].strip("/")
+    out.mkdir(parents=True, exist_ok=True)
+    lines = textwrap.wrap(_h.unescape(m["h1"]), 30)[:3]
+    tspans = "".join(f'<tspan x="80" dy="{0 if i == 0 else 76}">{_h.escape(l)}</tspan>' for i, l in enumerate(lines))
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+<rect width="1200" height="630" fill="#0f3d3e"/><path d="M0 560 H760 a70 70 0 0 1 70 70" fill="none" stroke="#14595b" stroke-width="56"/>
+<path d="M0 560 H760 a70 70 0 0 1 70 70" fill="none" stroke="#f2a25c" stroke-width="7" stroke-dasharray="24 16"/>
+<rect x="80" y="70" width="{40 + 16*len(m["post"]["category"])}" height="46" rx="23" fill="#f2a25c"/>
+<text x="100" y="101" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#0f3d3e">{_h.escape(m["post"]["category"])}</text>
+<text x="80" y="220" font-family="DejaVu Sans" font-size="62" font-weight="bold" fill="#ffffff">{tspans}</text>
+<text x="80" y="505" font-family="DejaVu Sans" font-size="28" fill="#f2a25c" font-weight="bold">Peoria Sewer Pros · Guides</text>
+</svg>'''
+    svg_path = out / "cover.svg"
+    svg_path.write_text(svg)
+    png = out / "cover.png"
+    subprocess.run(["rsvg-convert", "-w", "1200", "-h", "630", str(svg_path), "-o", str(png)], check=True)
+    im = Image.open(png).convert("RGB")
+    im.save(out / "cover.jpg", quality=82, optimize=False)
+    im.save(out / "cover.webp", quality=80)
+    png.unlink(); svg_path.unlink()
+
+
 def main():
     import shutil
     if OUT.exists():
@@ -389,6 +543,9 @@ def main():
     built = []
     frags = [(f, *parse(f)) for f in sorted(CONTENT.glob("*.html"))]
     BUILT.update(m["path"] for _, m, _ in frags)
+    POSTS.extend(sorted([m for _, m, _ in frags if m.get("post")], key=lambda m: m["post"]["published"], reverse=True))
+    for m in POSTS:
+        make_cover(m)
     for frag, meta, body in frags:
         meta["description"] = expand(meta["description"])
         meta["title"] = expand(meta["title"])

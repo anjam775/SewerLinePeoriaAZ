@@ -1,6 +1,6 @@
 # STATUS — Peoria Sewer Pros (sewerlinerepairpeoriaaz.us)
 
-**Last updated:** 2026-12-21 · **Current build:** Build 4 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
+**Last updated:** 2026-12-21 · **Current build:** Build 5 complete · **Repo:** github.com/anjam775/SewerLinePeoriaAZ
 
 ## Project at a glance
 
@@ -19,26 +19,30 @@
 | Form | Contact form → `/api/lead` (Pages Function) → Resend. Needs `RESEND_API_KEY`, `LEAD_TO_EMAIL` (optional `LEAD_FROM_EMAIL`) |
 | Criteria | "Local Service Site SEO Criteria & AI Prompt" and "Blog Post Criteria & SEO Writing Prompt" (Claude docs) |
 
-## Previous step — Build 3 (done)
-- Hydro jetting, main drain cleaning, sewer backup repair, sewer cleanout installation; all 8 service pages live
+## Previous step — Build 4 (done)
+- Locations hub + 7 location pages; area pills linked site-wide
 
-## Current step — Build 4 (done)
-- Research: local facts per area (Westbrook Village 1982–1993, Ventana Lakes 1986–2002, Fletcher Heights ~1998–2006, Vistancia opened 2004, Glendale incorporated 1910 / Catlin Court 1914, Sun City opened 1960 / Sun City West 1978–1997, EPCOR Sonoran Wastewater District, Orangeburg + cast iron in Sun City phase one, Surprise 30,848 → 143,148 people 2000–2020); Semrush demand for 30 area keywords (240 units)
-- Locations hub `/locations/` + "Locations" in nav; footer service area now lists nearby cities
-- 7 location pages (889–1,041 words each), each with quick answer, area history, local problems table linking to services, who is responsible (Peoria code / Glendale / EPCOR / Surprise), tips, 4 FAQs, sources, related services, nearby areas; Service schema with areaServed
-- Area pills on home and every service page now link to the location pages
-- Uniqueness: 5-word shingle overlap between any two location pages ≤ 12% (≥ 88% unique)
-- Audit 0 issues; responsive 360/1280 px, no console errors; tighter mobile nav spacing
-- North Peoria (85385) folded into the Fletcher Heights/Vistancia page
+## Current step — Build 5 (done)
+- Followed the "Blog Post Criteria & SEO Writing Prompt" doc
+- Semrush (1,870 units): `phrase_these` for 22 candidates, `phrase_questions` for 4 seeds, `phrase_organic` top 10 for 4 primaries; competitor pages fetched for word benchmarks; Peoria City Code Sec. 25-107 re-checked (adds: right-of-way work needs a contractor licensed for it + Engineering Department permit)
+- Blog hub `/blog/` (Blog schema), "Guides" in nav, guides + glossary in footer
+- 4 guides, each with short answer, byline (Published/Updated/min read), 1200×630 cover (WebP + JPG), question H2s from Semrush, tables/steps/checklists, Peoria/AZ section, mid and final CTA, Local note (3–4 location links), Related reading (3 guide links), "When should you call…" H2, 4–5 FAQs (FAQPage), sources, author box, 2 related cards, BlogPosting schema with citation:
+  - Who is responsible for sewer line repair — 1,682 words, FK 8.2
+  - Orangeburg pipe — 1,788 words, FK 8.4
+  - Trenchless sewer repair pros and cons — 1,702 words, FK 8.5
+  - Sewer scope inspection — 1,463 words, FK 8.4
+- Glossary `/glossary/`: 55 terms, A–Z jump links, DefinedTermSet schema; posts auto-link up to 4 glossary terms (manual links counted)
+- "Helpful guides" cards on the home page and the 3 supported service pages; in-text links to guides added on home, replacement, trenchless, camera inspection, backup and Sun City pages → each guide has 5–6 in-text inbound links
+- Audit 0 issues; reworded 8 sentences that repeated across pages; mobile nav now a single scrollable row; checked at 360 / 768 / 1280 px, no console errors
 
-## Next step — Build 5: blog hub + first posts, glossary
-1. Blog hub `/blog/` (Blog schema) + "Guides" in nav
-2. First 4 posts (Blog Post Criteria doc): Who is responsible for the sewer line in Peoria? · Orangeburg pipe in West Valley homes (390/mo) · Trenchless vs. traditional sewer repair · Should you scope the sewer before buying a Peoria home?
-3. Glossary `/glossary/` with 50+ sewer terms (DefinedTermSet)
-4. Link posts ↔ service and location pages
+## Next step — Launch prep (Build 6)
+1. Owner inputs needed: domain registered (sewerlinerepairpeoriaaz.us), LeadSmart tracking number, Resend API key + LEAD_TO_EMAIL
+2. Swap phone in `scripts/build.py`, rebuild, final audit
+3. Connect Cloudflare Pages (output dir `public`), custom domain, Resend variables; check pages.dev noindex header
+4. Submit to Google Search Console + Bing, add analytics
+5. Then: 4 more guides (roots, backups, cleanouts, jetting vs snaking) with Semrush validation
 
 ## Later
-- Blog hub + supporting posts; glossary (50+ terms)
 - Launch: register domain, connect Cloudflare Pages, real phone, Resend variables, GSC/Bing/GA4
 
 ## Parked until real data exists

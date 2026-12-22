@@ -34,3 +34,10 @@ Every step is logged here, newest last. Format: # · date · step · what was do
 | 28 | 2026-12-22 | Build 4 — pages | Locations hub + Old Town & South Peoria, Central & West Peoria, Westbrook Village & Ventana Lakes, Fletcher Heights/Vistancia/North Peoria, Glendale, Sun City & Sun City West, Surprise | 26 pages built, sitemap 25 URLs | Audit |
 | 29 | 2026-12-22 | Build 4 — audit | Audit, 5-word shingle uniqueness test, browser check 360/1280 | Fixed 3 long metas; max overlap 12%; mobile nav gap tightened; 0 issues | Push |
 | 30 | 2026-12-22 | Build 4 — push | Committed and pushed all files | Build 4 in repo | Build 5: blog + glossary |
+| 31 | 2026-12-22 | Build 5 — criteria | Read "Blog Post Criteria & SEO Writing Prompt" doc (13 sections) | Rules applied to all posts | Keywords |
+| 32 | 2026-12-22 | Build 5 — keyword validation | Semrush `phrase_these` (22 terms, 190 units), `phrase_questions` × 4 (1,280 units), `phrase_organic` × 4 (400 units) | 4 primaries validated; question H2s chosen | Benchmarks |
+| 33 | 2026-12-22 | Build 5 — benchmarks & sources | Fetched sewerpros, City of Ann Arbor, Wikipedia (Orangeburg), Roto-Rooter, InterNACHI; re-checked Peoria Sec. 25-107 | Targets: ≥1,000 / ≥1,600 / ≥800 / ≥900 words | Build system |
+| 34 | 2026-12-22 | Build 5 — build system | Post layout, byline, cover generator (JPG + WebP), BlogPosting schema, author box, related cards, Helpful guides, glossary page + auto-links, page labels | `scripts/build.py`, `scripts/glossary.json` | Pages |
+| 35 | 2026-12-22 | Build 5 — pages | Blog hub, glossary (55 terms), 4 guides | 32 pages built, sitemap 31 URLs | Audit |
+| 36 | 2026-12-22 | Build 5 — audit | Audit, FK grade, glossary-link cap, inbound links, duplicate scan, browser 360/768/1280 | Fixed 3 "licensed for" phrases, 1 banned phrase, FK 9.1 → 8.5, glossary links capped at 4, 8 repeated sentences reworded, nav made scrollable; 0 issues | Push |
+| 37 | 2026-12-22 | Build 5 — push | Committed and pushed all files | Build 5 in repo | Launch prep |

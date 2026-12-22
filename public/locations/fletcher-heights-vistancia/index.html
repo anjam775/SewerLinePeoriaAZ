@@ -43,7 +43,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
 .chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:15px}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:12px 0 0;margin:0;font-size:14px;color:var(--muted)}
 .crumbs li+li:before{content:"/";margin-right:6px}
-@media(max-width:960px){.head-call{display:none}.head-row{flex-wrap:wrap;padding:10px 20px;min-height:0}.nav{gap:12px;font-size:15px;flex-wrap:wrap}}</style>
+@media(max-width:960px){.head-call{display:none}.head-row{flex-wrap:wrap;padding:10px 20px;min-height:0}nav[aria-label=Main]{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.nav{gap:16px;font-size:15px;flex-wrap:nowrap;white-space:nowrap;padding-bottom:4px}}</style>
 <link rel="preload" href="/assets/css/site.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/site.css"></noscript>
 <script type="application/ld+json">
@@ -236,7 +236,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
 <header class="site-header">
   <div class="wrap head-row">
     <a class="logo" href="/" aria-label="Peoria Sewer Pros home"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#0f3d3e"/><path d="M8 15h14a6 6 0 0 1 6 6v11" fill="none" stroke="#f2a25c" stroke-width="5" stroke-linecap="round"/><circle cx="28" cy="32" r="3" fill="#ffffff"/></svg><span>Peoria <b>Sewer</b> Pros</span></a>
-    <nav aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/locations/">Locations</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nav"><li><a href="/">Home</a></li><li><a href="/services/">Services</a></li><li><a href="/locations/">Locations</a></li><li><a href="/blog/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <a class="btn btn-call head-call" href="tel:+18005550199"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call (800) 555-0199</span></a>
   </div>
 </header>
@@ -281,7 +281,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
     <div class="cta-box"><p>Sewer backup or repeat clog in north Peoria? Call to reach a local provider.</p><a class="btn btn-light" href="tel:+18005550199"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call (800) 555-0199</span></a></div>
 
     <h2>Who is responsible for the sewer line?</h2>
-    <p>These neighborhoods are inside the City of Peoria, so the owner is responsible for the building sewer from the home to the public line under City Code Sec. 25-107. City of Peoria Water Services maintains the public main. HOAs in Fletcher Heights and Vistancia's villages set rules for common areas and front-yard restoration, so check those before digging.</p>
+    <p>These neighborhoods are inside the City of Peoria, so City Code Sec. 25-107 puts the line between your home and the public sewer in your hands. City of Peoria Water Services maintains the public main. HOAs in Fletcher Heights and Vistancia's villages set rules for common areas and front-yard restoration, so check those before digging.</p>
 
     <h2>Tips for north Peoria homeowners</h2>
     <ul class="checks">
@@ -294,8 +294,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
     <h2>Fletcher Heights and Vistancia sewer questions</h2>
     <div class="faq"><details><summary>Can a sewer line in a newer home really fail?</summary><p>Yes, though it is less common. Problems in newer homes usually trace back to construction: debris left in the line, a joint that was not fully glued, a section crushed during backfill, or a sag where fill settled. A camera inspection shows which.</p></details><details><summary>Is a sewer problem in a newer Vistancia home covered by the builder warranty?</summary><p>It may be, depending on the home's age and the builder's warranty terms. Structural and plumbing coverage periods differ. Check your warranty documents and contact the builder first if your home is recent.</p></details><details><summary>Do I need HOA approval for sewer work in Fletcher Heights or Vistancia?</summary><p>Work in common areas, or that changes front-yard landscaping, usually needs approval. Vistancia's villages and Fletcher Heights each have their own association rules, so check yours before scheduling.</p></details><details><summary>Why do roots show up in a 20-year-old PVC line?</summary><p>PVC joints are sealed, but a poorly made joint, a crack or a fitting can still let roots in. By the time a home is 20 years old, its landscape trees are large enough to reach the line.</p></details></div>
 
-    <h2>Sources</h2><ul class="sources"><li><a href="https://peoriaed.com/home/showdocument?id=16502" rel="noopener">Peoria Economic Development: Vistancia master plan overview</a></li><li><a href="https://ktar.com/story/5489256/work-to-start-next-year-on-final-piece-of-peorias-vistancia-community/" rel="noopener">KTAR News: Work to start on final piece of Peoria's Vistancia community (2023)</a></li><li><a href="https://azbigmedia.com/real-estate/vistancia-secures-100-more-acres-to-fuel-growth-in-peoria" rel="noopener">AZ Big Media: Northpointe at Vistancia land sales</a></li><li><a href="https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-45712" rel="noopener">Peoria City Code Sec. 25-107: Property owner responsible for building sewers</a></li><li><a href="https://www.peoriaaz.gov/government/departments/water-services/water-faq" rel="noopener">City of Peoria Water Services: Water FAQ (sewer backups)</a></li></ul>
-<p class="note">Last reviewed December 21, 2026. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>
+    <h2>Sources</h2><ul class="sources"><li><a href="https://peoriaed.com/home/showdocument?id=16502" rel="noopener">Peoria Economic Development: Vistancia master plan overview</a></li><li><a href="https://ktar.com/story/5489256/work-to-start-next-year-on-final-piece-of-peorias-vistancia-community/" rel="noopener">KTAR News: Work to start on final piece of Peoria's Vistancia community (2023)</a></li><li><a href="https://azbigmedia.com/real-estate/vistancia-secures-100-more-acres-to-fuel-growth-in-peoria" rel="noopener">AZ Big Media: Northpointe at Vistancia land sales</a></li><li><a href="https://codelibrary.amlegal.com/codes/peoriaaz/latest/peoria_az/0-0-0-45712" rel="noopener">Peoria City Code Sec. 25-107: Property owner responsible for building sewers</a></li><li><a href="https://www.peoriaaz.gov/government/departments/water-services/water-faq" rel="noopener">City of Peoria Water Services: Water FAQ (sewer backups)</a></li></ul><p class="note">Last reviewed December 21, 2026. This page is general information, not professional plumbing or legal advice. See the <a href="/editorial-policy/">editorial policy</a>.</p>
   </div>
 </section>
 
@@ -323,7 +322,7 @@ a{color:var(--teal2)}img,svg{max-width:100%;height:auto}
       <p>A referral service connecting Peoria, Arizona homeowners with independent local sewer line and drain providers.</p>
       <p><a class="foot-phone" href="tel:+18005550199">(800) 555-0199</a></p>
     </div>
-    <nav aria-label="Footer"><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></nav>
+    <nav aria-label="Footer"><h2 class="foot-h">Company</h2><ul class="foot-links"><li><a href="/blog/">Sewer guides</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/accessibility/">Accessibility</a></li></ul></nav>
     <div><h2 class="foot-h">Service area</h2>
       <p>Peoria, Arizona (ZIP codes 85345, 85381, 85382, 85383 and 85385), plus nearby Glendale, Sun City, Sun City West and Surprise. See <a href="/locations/">all locations</a>.</p>
     </div>

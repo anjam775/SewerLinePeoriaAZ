@@ -37,16 +37,17 @@ Data: Semrush US database, Dec 21 2026 (keyword volume, KD). Payouts: Helpful-to
 | /locations/surprise/ | 85374, 85379, 85387, 85388 | $82 | Original townsite vs post-2000 growth; bellies |
 North Peoria (85385) folded into the Fletcher Heights/Vistancia page (lowest payout, no own demand).
 
-## 4. Blog map (Build 5) — each post supports one money page
-| Post | Supports |
-|---|---|
-| Who is responsible for the sewer line in Peoria? | Home |
-| Sewer line replacement cost factors in the West Valley | Replacement |
-| Trenchless vs. traditional sewer repair | Trenchless |
-| Should you scope the sewer before buying a Peoria home? | Camera inspection |
-| Desert trees and sewer roots: what to plant and where | Roots |
-| What to do during a sewer backup | Backup |
-| How to find your sewer cleanout | Cleanout |
+## 4. Blog map
+| Post | Primary keyword (vol/KD) | Key question H2s | Supports | Benchmark → ours | Build |
+|---|---|---|---|---|---|
+| /blog/who-is-responsible-for-sewer-line-repair/ | who is responsible for sewer line repair (140/4) | under street (260), when is the city responsible (210), main sewer line (210), how far am I responsible (20) | Home | sewerpros.com ~1,000 → 1,682 | 5 ✅ |
+| /blog/orangeburg-pipe/ | orangeburg pipe (4,400/8) | what is (170), how to identify (110), can it be saved (70), when used (70), look like (30), made of (30), lined (20) | Sewer line replacement | City of Ann Arbor ~1,600 → 1,788 | 5 ✅ |
+| /blog/trenchless-sewer-repair-pros-and-cons/ | trenchless sewer repair pros and cons (480/22) | what is (390), how does it work (320), fix a belly (210), cheaper (140), vs traditional (170), worth it (70) | Trenchless sewer repair | Roto-Rooter ~800 → 1,702 | 5 ✅ |
+| /blog/sewer-scope-inspection/ | sewer scope inspection (2,900/25) | what is (170), how long (90), cost (110), should I get one (70), how often (70) | Sewer camera inspection | InterNACHI ~900 → 1,463 | 5 ✅ |
+| Desert trees and sewer roots | (to validate) | — | Sewer root removal | — | 6 |
+| What to do during a sewer backup | (to validate) | — | Sewer backup repair | — | 6 |
+| How to find your sewer cleanout | (to validate) | — | Sewer cleanout installation | — | 6 |
+| Hydro jetting vs. snaking | (to validate) | — | Hydro jetting | — | 6 |
 
 ## 5. Competitor gap summary
 | Competitor page | Words | Gap we cover |

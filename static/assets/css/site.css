@@ -54,3 +54,16 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--copper-lt);outline-of
  .mobile-call .btn{width:100%;justify-content:center}
  .two-col,.foot-grid{grid-template-columns:1fr}
 }
+.post-head{background:var(--sand);padding:34px 0 10px}
+.post-head h1{font-size:clamp(28px,4.2vw,42px);line-height:1.18;color:var(--teal);margin:6px 0 10px}
+.post-cat{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;margin:0 0 6px;letter-spacing:.02em}
+.byline{color:var(--muted);font-size:15px;margin-bottom:18px}
+.post-img{display:block;width:100%;height:auto;border-radius:10px}
+.post-card img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:10px}
+.post-card .post-cat{font-size:12px}
+.author-box{background:var(--sand);border-radius:10px;padding:16px 20px;margin:22px 0;font-size:15px}
+.short-answer{background:#fff;border-left:5px solid var(--copper);padding:18px 22px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin:0 0 18px}
+.glossary dt{font-weight:700;color:var(--teal);margin-top:18px;scroll-margin-top:90px}
+.glossary dd{margin:4px 0 0 0}
+.letters{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.letters a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none}

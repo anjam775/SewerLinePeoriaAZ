@@ -108,7 +108,15 @@ def main():
             except Exception as e:
                 issues.append((rel, f"JSON-LD error {e}"))
                 continue
-            ids = {n.get("@id") for n in data.get("@graph", []) if n.get("@id")}
+            ids = set()
+            def walk(o):
+                if isinstance(o, dict):
+                    if o.get("@id") and len(o) > 1:
+                        ids.add(o["@id"])
+                    for v in o.values(): walk(v)
+                elif isinstance(o, list):
+                    for v in o: walk(v)
+            walk(data)
             refs = set(re.findall(r'"@id": "([^"]+)"', s))
             for r in refs - ids:
                 if "#" in r and r.split("#")[0] not in ("https://sewerlinerepairpeoriaaz.us/",):
